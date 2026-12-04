@@ -1,1 +1,1 @@
-window.OPENCLOSE={"gerado":"2026-12-04 13:35","gerado_iso":"2026-12-04T13:35:36-03:00","rows":[]};
+window.OPENCLOSE={"gerado":"2026-12-04 14:04","gerado_iso":"2026-12-04T14:04:57-03:00","rows":[]};
