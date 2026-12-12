@@ -148,7 +148,8 @@ jobs:
   atualizar:
     needs: gate
     if: needs.gate.outputs.mode != 'skip'
-    runs-on: ubuntu-latest
+    # Manter a imagem compatível com a versão fixada do Playwright.
+    runs-on: ubuntu-24.04
     # 75 (era 45) desde 15/08: o persist reconcilia re-rodando o pipeline inteiro
     # (~14min/tentativa no runner) sempre que o feeder local da Pinnacle avanca o main
     # (a cada ~20min) — com 45 o job morria na 2a tentativa do persist, DEPOIS do banco
@@ -187,6 +188,7 @@ jobs:
       # agora está PINADA no requirements — o hash muda a chave junto do bump.
       - name: Cache do navegador (Playwright)
         uses: actions/cache@v4
+        continue-on-error: true
         with:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
@@ -210,12 +212,26 @@ jobs:
           MERCADOS_OFF: ''
         run: python -m pytest test_*.py -q
 
-      # 21/08: SEMPRE instalar (com cache quente é ~5-10s de verificação). O "só no
-      # full" deixava o close sem browser justo quando o 7k precisava do fallback.
+      # O navegador é uma reserva da 7k. Prepará-lo nos dois modos sem
+      # condicionar as outras fontes ou a captura principal a essa instalação.
       - name: Instalar Playwright (fallback do 7k)
-        run: python -m playwright install --with-deps chromium
+        id: browser
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          python -m playwright install --with-deps --only-shell chromium
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(headless=True)
+              browser.close()
+          PY
 
-      # Orquestrador: 5 casas em PARALELO com timeout próprio, grava _status/summary.json.
+      - name: Avisar se o navegador de reserva falhou
+        if: steps.browser.outcome == 'failure'
+        run: echo "::warning::Chromium da 7k indisponível. A captura segue com as validações de cada fonte."
+
+      # Orquestrador: 7 casas em PARALELO com timeout próprio, grava _status/summary.json.
       # Betano/7k/EstrelaBet geo-bloqueiam ou rate-limitam IP estrangeiro → proxy BR (secrets).
       # No modo close, ODDS_WINDOW_H filtra pra só os jogos iminentes (captura ~2-4min).
       - name: Capturar odds (orquestrado, sem falha silenciosa)
@@ -239,10 +255,10 @@ jobs:
           ODDS_WINDOW_H: ${{ env.MODE == 'close' && '2.5' || '' }}
         run: python run_capture.py
 
-      # Histórico de odds SEMPRE (mesmo com captura parcial — o que entrou vira tick)
+      # Histórico só após tentativa de captura, inclusive quando parcial.
       - name: Banco de odds (ticks + open/close + CLV)
         id: history
-        if: always()
+        if: ${{ !cancelled() && (steps.capture.outcome == 'success' || steps.capture.outcome == 'failure') }}
         continue-on-error: true
         # 15/08: runs penduraram NESTE passo por 30-50min (runner do GitHub; scripts
         # rodam em ~3min local) e o preso segurava a fila inteira via concurrency.
@@ -299,7 +315,7 @@ jobs:
       # Painel de Operação (sempre que houver status/histórico — útil mesmo em close)
       - name: Painel de operação
         id: ops
-        if: always()
+        if: ${{ !cancelled() && (steps.capture.outcome == 'success' || steps.capture.outcome == 'failure') }}
         continue-on-error: true
         run: python build_ops.py
 
@@ -324,7 +340,7 @@ jobs:
       # Garante: (1) a variação das odds NUNCA é perdida; (2) o board sempre chega ao deploy.
       - name: Commit snapshots + histórico (resiliente)
         id: persist
-        if: always()
+        if: ${{ !cancelled() && (steps.capture.outcome == 'success' || steps.capture.outcome == 'failure') }}
         env:
           GATE_OUTCOME: ${{ steps.gate.outcome }}
           # 25/08: a reconciliação re-roda build_board.py — sem isto o corte de mercados
@@ -374,6 +390,14 @@ jobs:
           DEPLOY_OUTCOME: ${{ steps.deploy.outcome }}
         run: |
           fail=0
+          if [ "$CAPTURE_OUTCOME" != "success" ] && [ "$CAPTURE_OUTCOME" != "failure" ]; then
+            echo "::error::Captura não executada ou cancelada. Verifique a primeira etapa que falhou. Nenhum snapshot desta rodada."
+            exit 1
+          fi
+          if [ "$MODE" = "close" ] && [ "$CAPTURE_OUTCOME" != "success" ]; then
+            echo "::error::Captura de fechamento insuficiente. Confira o resumo das fontes."
+            fail=1
+          fi
           if [ "$PERSIST_OUTCOME" != "success" ]; then
             echo "::error::Persistência Git falhou; deploy bloqueado."
             fail=1
