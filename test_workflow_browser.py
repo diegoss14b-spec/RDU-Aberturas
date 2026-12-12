@@ -46,3 +46,15 @@ def test_verdict_identifies_capture_problem(mode, capture):
     assert result.returncode == 1
     assert "::error::Captura" in result.stdout
     assert "Montagem do board" not in result.stdout
+
+
+def test_partial_capture_is_visible_before_board(tmp_path):
+    notice = next(s for s in STEPS if "steps.capture.outcome == 'failure'" in s and "GITHUB_STEP_SUMMARY" in s)
+    assert "if: steps.capture.outcome == 'failure'" in notice
+    assert STEPS.index(step("capture")) < STEPS.index(notice) < STEPS.index(step("board"))
+    shell = textwrap.dedent(notice.split("        run: |\n", 1)[1])
+    summary = tmp_path / "summary"
+    result = subprocess.run(["bash", "-c", shell], capture_output=True, text=True,
+                            env=dict(os.environ, GITHUB_STEP_SUMMARY=str(summary)), check=True)
+    assert "::warning::" in result.stdout
+    assert "abaixo do mínimo" in summary.read_text()

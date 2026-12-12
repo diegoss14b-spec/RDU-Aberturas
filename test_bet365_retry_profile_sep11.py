@@ -51,8 +51,8 @@ def test_second_batch_attempt_success_recovers_only_still_missing_and_keeps_cloc
     full = ",".join(map(str, range(10)))
     assert calls == [full, full, "9"] and fetch.N_REQ == 3
     assert set(found) == set(map(str, range(10))) and not exhausted and not missing
-    assert {found.observed_at[str(i)] for i in range(9)} == {"2026-09-11 15:00:04"}
-    assert found.observed_at["9"] == "2026-09-11 15:00:08"
+    assert {found.observed_at[str(i)] for i in range(9)} == {"2026-09-11T15:00:04-03:00"}
+    assert found.observed_at["9"] == "2026-09-11T15:00:08-03:00"
 
 
 def test_two_batch_timeouts_then_each_missing_fi_requested_once(monkeypatch):
@@ -82,7 +82,7 @@ def test_quota_during_missing_recovery_keeps_nine_original_observations(monkeypa
     assert len(calls) == fetch.N_REQ == 1
     assert set(found) == set(map(str, range(9))) and exhausted and missing == ["9"]
     assert set(found.observed_at) == set(found)
-    assert set(found.observed_at.values()) == {"2026-09-11 15:00:00"}
+    assert set(found.observed_at.values()) == {"2026-09-11T15:00:00-03:00"}
 
 
 @pytest.mark.parametrize("remaining,started", [(0, False), (1, True)])

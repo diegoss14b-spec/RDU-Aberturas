@@ -64,7 +64,7 @@ class Transport:
             def json(self):
                 if observed is not None:
                     transport.thread_clock.received = observed
-                    stamp = observed.astimezone(fetch.BRT).strftime("%Y-%m-%d %H:%M:%S")
+                    stamp = observed.astimezone(fetch.BRT).isoformat(timespec="seconds")
                     with transport.lock:
                         transport.expected_clock.update({ident: stamp for ident in ids})
                 return data
@@ -130,7 +130,7 @@ def test_main_120_slow_head_refills_recovers_and_promotes_with_original_clocks(m
     rows = result_rows(isolated_capture)
     assert [row["event_id"] for row in rows] == [f"{i:03}" for i in range(120)]
     assert all(row["captured_at"] == transport.expected_clock[row["event_id"]] for row in rows)
-    assert {row["captured_at"] for row in rows} != {"2026-09-11 15:00:00"}
+    assert {row["captured_at"] for row in rows} != {"2026-09-11T15:00:00-03:00"}
     assert all(row["parser_contract"] == 2 and not row.get("retained_from_previous") for row in rows)
     pointer = json.loads((isolated_capture.odds / "bet365_latest_full.json").read_text())
     assert pointer["n"] == 120 and not pointer.get("promotion_blocked")
@@ -162,3 +162,26 @@ def test_main_real_request_cap_stops_new_http_and_keeps_full_without_barrier_ord
     metrics = json.loads((isolated_capture.status / "bet365_discovery.json").read_text())["metrics"]
     assert metrics["fresh_events"] == metrics["attempted"] == 20
     assert metrics["unattempted"] == 100 and metrics["incomplete"]
+
+
+def test_captura_entra_na_mesa_somente_odds_com_hora_original(monkeypatch, isolated_capture, tmp_path):
+    """Percorre o coletor e a validação de contingência sem consultar a casa."""
+    import shutil
+    import odds_only
+    transport = install(monkeypatch, "slow_head")
+    monkeypatch.setenv("MERCADOS_OFF", "escanteios")
+    assert fetch.main() == 120
+    shutil.copytree(isolated_capture.odds, tmp_path / "data" / "odds")
+    board = odds_only.build_odds_only(tmp_path, now=NOW)
+    assert board["casas"] == ["bet365"]
+    assert len(board["jogos"]) == 120
+    for game in board["jogos"]:
+        source = game["source_identity"]
+        assert source["timestamp_source"] == "source_captured_at"
+        receipt = datetime.fromisoformat(transport.expected_clock[source["event_id"]])
+        assert receipt.utcoffset() == timedelta(hours=-3)
+        assert datetime.fromisoformat(game["captured_at"]) == receipt
+        assert datetime.fromisoformat(game["expires_at"]) == receipt + timedelta(minutes=120)
+        assert game["valor"] == []
+    with pytest.raises(odds_only.OddsOnlyUnavailable):
+        odds_only.build_odds_only(tmp_path, now=NOW + timedelta(hours=2))

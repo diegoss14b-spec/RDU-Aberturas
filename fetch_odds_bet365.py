@@ -606,7 +606,7 @@ class ObservedRows(dict):
 
 def _record_received(found, data, allowed_ids):
     values = (data or {}).get("results") or []
-    observed_at = datetime.now(BRT).strftime("%Y-%m-%d %H:%M:%S")
+    observed_at = datetime.now(BRT).isoformat(timespec="seconds")
     if not isinstance(values, list):
         return
     for row in values:
@@ -659,7 +659,7 @@ def iter_batches(events, token):
                 lote = [e for e in chunk if float(e["time"]) > time.time()]
                 if not lote:
                     continue
-                submitted_at = datetime.now(BRT).strftime("%Y-%m-%d %H:%M:%S")
+                submitted_at = datetime.now(BRT).isoformat(timespec="seconds")
                 future = pool.submit(fetch_batch, lote, token)
                 pending[future] = (next_submit, lote, submitted_at)
                 next_submit += 1

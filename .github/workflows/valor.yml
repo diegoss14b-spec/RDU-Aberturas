@@ -255,6 +255,12 @@ jobs:
           ODDS_WINDOW_H: ${{ env.MODE == 'close' && '2.5' || '' }}
         run: python run_capture.py
 
+      - name: Sinalizar captura parcial ou insuficiente
+        if: steps.capture.outcome == 'failure'
+        run: |
+          echo "::warning::A captura ficou abaixo do mínimo ou falhou. Confira as fontes e o veredito da rodada."
+          echo "A captura falhou ou ficou abaixo do mínimo. A contingência só admite cotações recentes e verificadas." >> "$GITHUB_STEP_SUMMARY"
+
       # Histórico só após tentativa de captura, inclusive quando parcial.
       - name: Banco de odds (ticks + open/close + CLV)
         id: history
@@ -407,7 +413,7 @@ jobs:
             # sai com o banco da rodada anterior. Dois fulls seguidos estouraram o teto
             # (keys/ com 531 MB) e a Mesa ficou 2h congelada porque o deploy EXIGIA este
             # passo. Aviso, não veredito.
-            echo "::warning::Pipeline de histórico/liquidação falhou/estourou o teto — board publicado com o banco anterior."
+            echo "::warning::Histórico ou liquidação falhou ou excedeu o tempo. A publicação depende das validações do quadro e do manifesto."
           fi
           if [ "$OPS_OUTCOME" != "success" ]; then
             echo "::error::Painel operacional não foi atualizado."

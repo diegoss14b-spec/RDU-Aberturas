@@ -208,8 +208,8 @@ def test_batch_and_single_recovery_receive_distinct_source_clocks(monkeypatch):
     monkeypatch.setattr(fetch, "get", get)
     found, exhausted, missing = fetch.fetch_batch(events(10), "fake")
     assert not exhausted and not missing and len(found) == 10
-    assert set(found.observed_at[str(i)] for i in range(9)) == {"2026-09-11 15:00:01"}
-    assert found.observed_at["9"] == "2026-09-11 15:00:05"
+    assert set(found.observed_at[str(i)] for i in range(9)) == {"2026-09-11T15:00:01-03:00"}
+    assert found.observed_at["9"] == "2026-09-11T15:00:05-03:00"
 
 
 def test_main_writes_receipt_clock_not_delayed_processing_clock(monkeypatch, isolated_capture):
