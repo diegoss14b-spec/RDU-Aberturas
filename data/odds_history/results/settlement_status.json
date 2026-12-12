@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T01:18:44.180540-03:00",
+  "generated_at": "2026-12-12T04:46:34.606135-03:00",
   "results_rows": 6177,
   "result_field_coverage": {
     "cards": {
@@ -40,102 +40,125 @@
     }
   },
   "totals_by_status": {
-    "open": 5099
+    "open": 6109,
+    "pending_result": 54,
+    "unavailable": 62
   },
   "settled_date_offsets": {},
   "by_market": {
     "Cartões": {
-      "total": 288,
+      "total": 374,
       "status": {
-        "open": 288
+        "open": 370,
+        "pending_result": 4
       },
-      "pending_age": {},
-      "pending_reasons": {}
+      "pending_age": {
+        "0-24h": 4
+      },
+      "pending_reasons": {
+        "game_not_in_results": 4
+      }
     },
     "Cartões@away": {
-      "total": 144,
+      "total": 198,
       "status": {
-        "open": 144
+        "open": 196,
+        "unavailable": 2
       },
       "pending_age": {},
       "pending_reasons": {}
     },
     "Cartões@home": {
-      "total": 144,
+      "total": 198,
       "status": {
-        "open": 144
+        "open": 196,
+        "unavailable": 2
       },
       "pending_age": {},
       "pending_reasons": {}
     },
     "Chutes no gol": {
-      "total": 224,
+      "total": 280,
       "status": {
-        "open": 224
+        "open": 278,
+        "pending_result": 2
       },
-      "pending_age": {},
-      "pending_reasons": {}
+      "pending_age": {
+        "0-24h": 2
+      },
+      "pending_reasons": {
+        "game_not_in_results": 2
+      }
     },
     "Chutes no gol@away": {
-      "total": 330,
+      "total": 386,
       "status": {
-        "open": 330
+        "open": 384,
+        "unavailable": 2
       },
       "pending_age": {},
       "pending_reasons": {}
     },
     "Chutes no gol@home": {
-      "total": 333,
+      "total": 391,
       "status": {
-        "open": 333
+        "open": 389,
+        "unavailable": 2
       },
       "pending_age": {},
       "pending_reasons": {}
     },
     "Desarmes": {
-      "total": 88,
+      "total": 96,
       "status": {
-        "open": 88
+        "open": 96
       },
       "pending_age": {},
       "pending_reasons": {}
     },
     "Desarmes@away": {
-      "total": 88,
+      "total": 96,
       "status": {
-        "open": 88
+        "open": 96
       },
       "pending_age": {},
       "pending_reasons": {}
     },
     "Desarmes@home": {
-      "total": 88,
+      "total": 96,
       "status": {
-        "open": 88
+        "open": 96
       },
       "pending_age": {},
       "pending_reasons": {}
     },
     "Escanteios": {
-      "total": 1048,
+      "total": 1254,
       "status": {
-        "open": 1048
+        "open": 1208,
+        "pending_result": 46
       },
-      "pending_age": {},
-      "pending_reasons": {}
+      "pending_age": {
+        "0-24h": 46
+      },
+      "pending_reasons": {
+        "game_not_in_results": 46
+      }
     },
     "Escanteios@away": {
-      "total": 414,
+      "total": 550,
       "status": {
-        "open": 414
+        "open": 526,
+        "unavailable": 24
       },
       "pending_age": {},
       "pending_reasons": {}
     },
     "Escanteios@home": {
-      "total": 416,
+      "total": 552,
       "status": {
-        "open": 416
+        "open": 528,
+        "unavailable": 24
       },
       "pending_age": {},
       "pending_reasons": {}
@@ -165,69 +188,286 @@
       "pending_reasons": {}
     },
     "Finalizações": {
-      "total": 224,
+      "total": 282,
       "status": {
-        "open": 224
+        "open": 280,
+        "pending_result": 2
       },
-      "pending_age": {},
-      "pending_reasons": {}
+      "pending_age": {
+        "0-24h": 2
+      },
+      "pending_reasons": {
+        "game_not_in_results": 2
+      }
     },
     "Finalizações@away": {
-      "total": 334,
+      "total": 392,
       "status": {
-        "open": 334
+        "open": 390,
+        "unavailable": 2
       },
       "pending_age": {},
       "pending_reasons": {}
     },
     "Finalizações@home": {
-      "total": 336,
+      "total": 400,
       "status": {
-        "open": 336
+        "open": 398,
+        "unavailable": 2
       },
       "pending_age": {},
       "pending_reasons": {}
     },
     "Handicap de Cartões": {
-      "total": 104,
+      "total": 160,
       "status": {
-        "open": 104
+        "open": 158,
+        "unavailable": 2
       },
       "pending_age": {},
       "pending_reasons": {}
     },
     "Impedimentos": {
-      "total": 144,
+      "total": 152,
       "status": {
-        "open": 144
+        "open": 152
       },
       "pending_age": {},
       "pending_reasons": {}
     },
     "Impedimentos@away": {
-      "total": 50,
+      "total": 58,
       "status": {
-        "open": 50
+        "open": 58
       },
       "pending_age": {},
       "pending_reasons": {}
     },
     "Impedimentos@home": {
-      "total": 50,
+      "total": 58,
       "status": {
-        "open": 50
+        "open": 58
       },
       "pending_age": {},
       "pending_reasons": {}
     }
   },
   "backlog": {
-    "total": 0,
-    "age": {},
+    "total": 54,
+    "age": {
+      "0-24h": 54
+    },
     "age_unknown": 0,
-    "reasons": {},
-    "classes": {},
+    "reasons": {
+      "game_not_in_results": 54
+    },
+    "classes": {
+      "feed_sem_o_dia": {
+        "0-24h": 54
+      }
+    },
     "stat_missing_teto_dias": 21,
-    "oldest_samples": []
+    "oldest_samples": [
+      {
+        "key": "bet365|2026-12-12|ventforet kofu|blaublitz akita|Escanteios|9.5|over",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T01:30:00-0300",
+        "age_days": 0.14,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|ventforet kofu|blaublitz akita|Escanteios|9.5|under",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T01:30:00-0300",
+        "age_days": 0.14,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|hokkaido consadole sapporo|kataller toyama|Escanteios|10.0|over",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T01:45:00-0300",
+        "age_days": 0.13,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|hokkaido consadole sapporo|kataller toyama|Escanteios|10.0|under",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T01:45:00-0300",
+        "age_days": 0.13,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|hokkaido consadole sapporo|kataller toyama|Escanteios|10.5|over",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T01:45:00-0300",
+        "age_days": 0.13,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|hokkaido consadole sapporo|kataller toyama|Escanteios|10.5|under",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T01:45:00-0300",
+        "age_days": 0.13,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|cerezo osaka|machida zelvia|Escanteios|9.5|over",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|cerezo osaka|machida zelvia|Escanteios|9.5|under",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|shimizu s pulse|vissel kobe|Escanteios|9.5|over",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|shimizu s pulse|vissel kobe|Escanteios|9.5|under",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|fujieda myfc|tochigi city|Escanteios|9.5|over",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|fujieda myfc|tochigi city|Escanteios|9.5|under",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|fujieda myfc|tochigi city|Escanteios|10.0|over",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|fujieda myfc|tochigi city|Escanteios|10.0|under",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|oita|tegevajaro miyazaki|Escanteios|9.5|over",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|oita|tegevajaro miyazaki|Escanteios|9.5|under",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|omiya ardija|vegalta sendai|Escanteios|9.5|over",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|omiya ardija|vegalta sendai|Escanteios|9.5|under",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|omiya ardija|vegalta sendai|Escanteios|10.0|over",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|omiya ardija|vegalta sendai|Escanteios|10.0|under",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|sagan tosu|yokohama|Escanteios|10.5|over",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|sagan tosu|yokohama|Escanteios|10.5|under",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|reilac shiga|nagano parceiro|Escanteios|10.0|over",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|reilac shiga|nagano parceiro|Escanteios|10.0|under",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      },
+      {
+        "key": "bet365|2026-12-12|reilac shiga|nagano parceiro|Escanteios|10.5|over",
+        "market": "Escanteios",
+        "kickoff": "2026-12-12T02:00:00-0300",
+        "age_days": 0.12,
+        "reason": "game_not_in_results",
+        "attempts": 1
+      }
+    ]
   }
 }
