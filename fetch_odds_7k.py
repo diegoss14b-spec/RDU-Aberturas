@@ -428,6 +428,13 @@ def main():
           + (f" · ⚠ {n_fallback} eventos caíram no fallback :ALL (formato do eventpage mudou?)" if n_fallback else ""))
     return n_out
 
+def _empty_report(attempts, error):
+    # A rota final não revela se a anterior estava configurada.
+    label = "1 tentativa" if attempts == 1 else f"{attempts} tentativas"
+    detail = f" ({type(error).__name__})" if error is not None else ""
+    return f"0 eventos em {label} de captura" + detail
+
+
 if __name__ == "__main__":
     import time as _t; _t0 = _t.time()
     from capture_common import finish
@@ -437,6 +444,7 @@ if __name__ == "__main__":
         # quebra no runner (chromium não instalado). Exceção na 1ª tentativa também
         # aciona o fallback via proxy, senão o retry nunca roda (visto no run 17:41).
         _e1 = None
+        _attempts = 1
         try:
             _n = main() or 0
         except SystemExit:
@@ -451,6 +459,7 @@ if __name__ == "__main__":
             # mas se a fonte relaxar a captura volta SOZINHA sem mexer em config.
             print("[7k] 0 eventos via proxy — tentando DIRETO no mesmo run")
             PROX = None
+            _attempts += 1
             try:
                 _n = main() or 0
             except SystemExit:
@@ -465,11 +474,10 @@ if __name__ == "__main__":
             print("[7k] 0 eventos direto — fallback via proxy BR no mesmo run")
             PROX = br_proxies("7k", force=True)
             if PROX:
+                _attempts += 1
                 _n = main() or 0
         if _n == 0:
-            _det = f" · 1ª tentativa: {type(_e1).__name__}: {str(_e1)[:120]}" if _e1 else ""
-            _msg = (("0 eventos direto E via fallback proxy BR" if PROX else
-                     "0 eventos direto (sem credencial Decodo pra fallback)") + _det)
+            _msg = _empty_report(_attempts, _e1)
             finish("7k", 0, MIN_EFF, error=_msg, t0=_t0)
             sys.exit(2)
         sys.exit(finish("7k", _n, MIN_EFF, t0=_t0))

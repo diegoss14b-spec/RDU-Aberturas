@@ -331,6 +331,8 @@ def run():
     try:
         return main()
     except urllib.error.HTTPError as exc:
+        if exc.code == 401:
+            return falha("API do Netlify HTTP 401. Autenticação recusada. Confira NETLIFY_TOKEN nos segredos do Actions e o acesso ao site valor-rdu. Reexecutar o job também repete a captura.")
         # .filename é a URL (py3.9-3.12); getattr(exc, "url") estoura KeyError com fp=None no 3.9
         return falha("API do Netlify HTTP %s em %s" % (exc.code, exc.__dict__.get("filename", "?")))
     except Exception as exc:  # noqa: BLE001 — o traceback continua no log; o motivo vai pra annotation
