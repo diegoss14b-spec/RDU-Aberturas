@@ -179,6 +179,35 @@ def superbet_discovery(coverage):
             "attempted": coverage["n_det"], "not_selected": coverage["n_list"] - coverage["n_eligible"]}
 
 
+def current_discovery(status, discovery):
+    """The queue persists across attempts. Only show counts from this capture."""
+    if not isinstance(discovery, dict) or not isinstance(discovery.get("metrics"), dict):
+        return {}
+    if status.get("attempted") is False or status.get("error_class") == "Pending":
+        return {}
+    # Compatibility with standalone legacy metrics that predate per-attempt clocks.
+    if not status and "generated_at" not in discovery:
+        return discovery["metrics"]
+    generated = parse_ts_brt(discovery.get("generated_at"))
+    if generated is None:
+        return {}
+
+    def finite(value):
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+    if "attempt_started_epoch" in status or "attempt_finished_epoch" in status:
+        start, end = status.get("attempt_started_epoch"), status.get("attempt_finished_epoch")
+        if not finite(start) or not finite(end):
+            return {}
+    else:
+        # Direct runs only record whole seconds and tenths of a second, respectively.
+        finished, duration = parse_ts_brt(status.get("ts_utc")), status.get("duration_sec")
+        if finished is None or not finite(duration) or duration < 0:
+            return {}
+        start, end = finished.timestamp() - duration - 0.1, finished.timestamp() + 1
+    return discovery["metrics"] if start <= generated.timestamp() <= end else {}
+
+
 def load_casa_status():
     from capture_common import resolve_odds_pointer
     rows = []
@@ -208,7 +237,7 @@ def load_casa_status():
             "full_valid": bool(full),
             "full_source": full.get("captured_by"),
             "full_market_counts": full.get("market_counts") or {},
-            "discovery": discovery.get("metrics") or {},
+            "discovery": current_discovery(st, discovery),
             "n_events": st.get("n_events"),
             "n_markets": st.get("n_markets"),
             "market_counts": st.get("market_counts") or {},

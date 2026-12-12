@@ -317,3 +317,54 @@ def test_normalizer_rejects_unpaired_nonfinite_or_inactive_odds():
     e["odds"][0]["price"] = 1.9
     e["odds"][1]["status"] = "suspended"
     assert fetch.normalize_event(e, e, {}, now) is None
+
+
+def test_http_503_identifies_calendar_in_short_history_without_promoting(isolated, monkeypatch):
+    import run_capture
+
+    paths = []
+    pointer = isolated / "superbet_latest_full.json"
+    pointer.write_text('{"file":"prior.jsonl"}')
+
+    class Unavailable:
+        status_code = 503
+
+        def __enter__(self):
+            self.raw = io.BytesIO(b"Service unavailable")
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+    def get(url, **kwargs):
+        paths.append(url.partition("?")[0])
+        return Unavailable()
+
+    monkeypatch.setattr(fetch, "_session", lambda: SimpleNamespace(get=get))
+    monkeypatch.setattr(fetch, "time", SimpleNamespace(monotonic=lambda: 10.0, sleep=lambda _: None))
+    with pytest.raises(fetch.CaptureIncomplete) as failure:
+        fetch.main()
+    message = str(failure.value)
+    assert "agenda de jogos" in message[:80] and "HTTP 503" in message[:80]
+    assert "startDate=" not in message and "endDate=" not in message
+    assert paths == [fetch.BASE + "/struct"] * 4 + [fetch.BASE + "/events/by-date"] * 4
+    diag = json.loads((isolated / "_status" / "superbet_diag.json").read_text())
+    assert "lista de ligas" in diag["struct_error"] and "HTTP 503" in diag["struct_error"]
+    assert diag["http_other"] == 8 and diag["detail_requests"] == 0 and not diag["complete"]
+    assert "lista de ligas" in diag["first_fail"] and "agenda de jogos" in diag["last_fail"]
+    assert pointer.read_text() == '{"file":"prior.jsonl"}'
+    kind = cc.classify_error(failure.value)
+    assert kind == "CaptureIncomplete"
+    assert not run_capture.should_retry({"attempted": True, "error_class": kind, "error": message}, "superbet")
+
+
+def test_transport_error_keeps_stage_without_details(isolated, monkeypatch):
+    def get(url, **kwargs):
+        raise ConnectionError("falha privada em https://example.invalid/restrito")
+
+    monkeypatch.setattr(fetch, "_session", lambda: SimpleNamespace(get=get))
+    with pytest.raises(fetch.CaptureIncomplete) as failure:
+        fetch.get(fetch.BASE + "/events/by-date", tries=1)
+    message = str(failure.value)
+    assert "agenda de jogos" in message[:80] and "ConnectionError" in message[:80]
+    assert "privada" not in message and "example.invalid" not in message

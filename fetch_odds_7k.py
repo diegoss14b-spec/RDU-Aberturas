@@ -285,6 +285,61 @@ def _pick_family(fams):
     return arr, dropped
 
 
+class SevenKFailure(RuntimeError):
+    """Falha de dados públicos. Nunca incluir corpo, URL ou dados de sessão."""
+    public_data_failure = True
+
+
+class SevenKRefused(SevenKFailure):
+    pass
+
+
+class SevenKEmpty(SevenKFailure):
+    pass
+
+
+def _public_json(stage, url, headers):
+    try:
+        reply = requests.get(url, headers=headers, timeout=25, proxies=PROX,
+                             allow_redirects=False)
+    except requests.RequestException as exc:
+        reply = exc.response
+        if isinstance(exc, requests.exceptions.ProxyError):
+            raise SevenKRefused(f"{stage}: acesso recusado pelo intermediário") from None
+        if reply is None:
+            reason = "timeout" if isinstance(exc, requests.Timeout) else "falha de transporte"
+            raise SevenKFailure(f"{stage}: {reason}") from None
+
+    code = reply.status_code
+    if 400 <= code < 500 and code != 408:
+        raise SevenKRefused(f"{stage}: HTTP {code}")
+    if reply.headers.get("cf-mitigated") == "challenge" or re.search(
+            r"access denied|acesso negado|request blocked|cf-chl-|verify you are human",
+            reply.text[:4096], re.I):
+        raise SevenKRefused(f"{stage}: acesso recusado")
+    if code != 200:
+        raise SevenKFailure(f"{stage}: HTTP {code}")
+    try:
+        # O decodificador já aceita espaços e quebras antes do objeto ou lista.
+        data = reply.json()
+    except ValueError:
+        raise SevenKFailure(f"{stage}: JSON inválido") from None
+    if isinstance(data, dict):
+        embedded = str(data.get("statusCode") or data.get("status") or data.get("code") or "")
+        if embedded in {"401", "403", "407", "429", "451"}:
+            raise SevenKRefused(f"{stage}: HTTP {embedded}")
+        if re.search(r"forbidden|unauthori[sz]ed|too many requests|captcha|blocked",
+                     str(data.get("error") or data.get("message") or ""), re.I):
+            raise SevenKRefused(f"{stage}: acesso recusado")
+    if stage == "detail":
+        valid = isinstance(data, dict) and isinstance(data.get("data"), list)
+    else:
+        valid = isinstance(data, list) and all(isinstance(row, dict) for row in data)
+    if not valid:
+        raise SevenKFailure(f"{stage}: formato JSON inesperado")
+    return data
+
+
 def main():
     now = datetime.now(BRT)
     host = get_host()
@@ -294,14 +349,23 @@ def main():
     hdr = {"User-Agent": UA, "Accept": "application/json", "Accept-Language": "pt-BR",
            "authorization": jwt["authorization"], "session": jwt["session"], "time-area": jwt.get("time-area", "1")}
 
-    def gj(path):
-        try:
-            r = requests.get(host + path, headers=hdr, timeout=25, proxies=PROX)
-            if r.status_code == 200 and r.text[:1] in "[{": return r.json()
-        except Exception: pass
-        return None
+    try:
+        return _collect_data(now, host, hdr)
+    except SevenKFailure:
+        raise
+    except Exception as exc:
+        raise SevenKFailure(f"dados: parse ou processamento ({type(exc).__name__})") from None
 
-    evs = gj("/api/pulse/snapshot/events?lang=BR-PT") or []
+
+def _collect_data(now, host, hdr):
+    def gj(path):
+        stage = ("snapshot" if "/snapshot/" in path else
+                 "detail" if "/eventpage/" in path else "fallback")
+        return _public_json(stage, host + path, hdr)
+
+    evs = gj("/api/pulse/snapshot/events?lang=BR-PT")
+    if not evs:
+        raise SevenKEmpty("snapshot: lista vazia")
     cand = [e for e in evs if str(e.get("SportId")) == "1" and not e.get("IsLive")
             and (e.get("TotalActiveMarketsCount") or 0) > 0
             and not re.search(r'esoccer|e-?soccer|\bsrl\b|virtual|simulat', str(e.get('LeagueName') or ''), re.I)
@@ -327,7 +391,9 @@ def main():
     def write_latest(n, promote=False):
         write_odds_latest("7k", out_path.name, n,
                           at=now.isoformat(timespec="seconds"), promote_full=promote, min_events=MIN_EFF)
-    f = open(out_path, "w", encoding="utf-8")
+    if not cand:
+        raise SevenKEmpty("snapshot: sem partidas elegíveis")
+    rows = []
     n_out = 0
     n_fallback = 0
     for e in cand:
@@ -419,10 +485,15 @@ def main():
                "mercados": merc}
         if merc_t: rec["mercados_time"] = merc_t
         if fam_log: rec["_family_choices"] = fam_log
-        f.write(json.dumps(rec, ensure_ascii=False) + "\n"); f.flush()
+        rows.append(json.dumps(rec, ensure_ascii=False) + "\n")
         n_out += 1
-    f.close(); write_latest(n_out, promote=None)
     queue.save()
+    if not n_out:
+        raise SevenKEmpty("mercados: nenhum par elegível")
+    # Só expor o arquivo depois de concluir toda a leitura sem recusas.
+    from capture_common import _atomic_write_text
+    _atomic_write_text(out_path, "".join(rows))
+    write_latest(n_out, promote=None)
     print(f"[7k] descoberta: {json.dumps(queue.metrics, ensure_ascii=False)}")
     print(f"[7k] {n_out} jogos com mercado de estatística salvos em {out_path.name}"
           + (f" · ⚠ {n_fallback} eventos caíram no fallback :ALL (formato do eventpage mudou?)" if n_fallback else ""))
@@ -450,6 +521,8 @@ if __name__ == "__main__":
         except SystemExit:
             raise
         except BaseException as _exc:
+            if getattr(_exc, "public_data_failure", False):
+                raise
             _e1 = _exc
             _n = 0
         if _n == 0 and PROX is not None:
@@ -465,6 +538,8 @@ if __name__ == "__main__":
             except SystemExit:
                 raise
             except BaseException as _exc2:
+                if getattr(_exc2, "public_data_failure", False):
+                    raise
                 _e1 = _e1 or _exc2
                 _n = 0
         elif _n == 0 and PROX is None and os.environ.get("DECODO_USER"):
@@ -485,4 +560,4 @@ if __name__ == "__main__":
         raise
     except BaseException as _e:
         finish("7k", 0, MIN_EFF, error=_e, t0=_t0)
-        sys.exit(1)
+        sys.exit(2 if getattr(_e, "public_data_failure", False) else 1)

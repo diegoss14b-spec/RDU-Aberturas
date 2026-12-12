@@ -101,6 +101,15 @@ def _diag_http(key, failure=None):
 
 def get(url, tries=4, *, deadline=None, allow_not_found=False):
     deadline = deadline if deadline is not None else time.monotonic() + CAPTURE_BUDGET_SECONDS
+    # O final da URL da agenda só contém filtros e datas. Identificar a etapa
+    # antes do código HTTP para que ambos caibam no histórico de 80 caracteres.
+    path = url.partition("?")[0].rstrip("/")
+    if path.endswith("/events/by-date"):
+        target = "a agenda de jogos"
+    elif path.endswith("/struct"):
+        target = "a lista de ligas"
+    else:
+        target = "o detalhe do jogo" if allow_not_found else "a fonte"
     last_error = "sem resposta"
     for attempt in range(tries):
         remaining = _remaining(deadline)
@@ -120,15 +129,15 @@ def get(url, tries=4, *, deadline=None, allow_not_found=False):
                     if allow_not_found:
                         return NOT_FOUND  # retirado pela fonte, estado terminal explícito
                 else:
-                    _diag_http("http_other", f"{r.status_code} {url[-40:]}")
+                    _diag_http("http_other", f"{r.status_code} {target}")
                 last_error = f"HTTP {r.status_code}"
         except Exception as e:
-            last_error = f"{type(e).__name__}: {e}"
-            _diag_http("exc", f"exc {type(e).__name__} {url[-40:]}")
+            last_error = type(e).__name__  # A mensagem de transporte pode conter URLs privadas.
+            _diag_http("exc", f"exc {type(e).__name__} {target}")
         if attempt + 1 < tries:
             time.sleep(min(1.5, _remaining(deadline)))
     _remaining(deadline)
-    raise CaptureIncomplete(f"falha consultando {url[-80:]}: {last_error}")
+    raise CaptureIncomplete(f"Falha ao consultar {target} da Superbet ({last_error})")
 
 # Allowlist EXATA de marketName de JOGO INTEIRO.
 # Totais por time ("Total de Finalizações América MG") vão em mercados_time

@@ -133,6 +133,8 @@ def should_retry(st, casa):
         return False
     if st.get("attempted") is False:
         return False
+    if casa == "7k" and st.get("error_class") in ("HTTP429", "SevenKRefused", "SevenKEmpty"):
+        return False
     if casa == "bet365" and "captura parcial: rede/orçamento" in str(st.get("error") or ""):
         return False  # bounded collector already retries missing FIs internally
     if casa == "superbet" and st.get("error_class") == "CaptureIncomplete":
