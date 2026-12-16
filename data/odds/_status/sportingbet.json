@@ -1,17 +1,17 @@
 {
  "casa": "sportingbet",
  "ok": false,
- "ts_utc": "2026-12-16T10:28:22Z",
- "ts_brt": "2026-12-16 07:28",
+ "ts_utc": "2026-12-16T14:44:35Z",
+ "ts_brt": "2026-12-16 11:44",
  "attempted": true,
  "skipped_reason": null,
- "last_decision_at": "2026-12-16T10:28:22.703761+00:00",
+ "last_decision_at": "2026-12-16T14:44:35.622992+00:00",
  "n_events": 0,
  "n_markets": 0,
  "market_counts": {},
  "min_events": 8,
- "duration_sec": 6.7,
- "error": "lista não obtida: proxy: ConnectionError; direct: HTTP 200 sem JSON válido",
+ "duration_sec": 6.6,
+ "error": "lista não obtida: proxy: CertificateVerifyError; direct: HTTP 200 sem JSON válido",
  "error_class": "Parse",
  "mode": "full",
  "sample_events": [],
@@ -39,7 +39,7 @@
  "listing_failures": [
   {
    "route": "proxy",
-   "reason": "ConnectionError",
+   "reason": "CertificateVerifyError",
    "kind": "Transport"
   },
   {
@@ -48,6 +48,6 @@
    "kind": "Parse"
   }
  ],
- "attempt_started_epoch": 1797416895.932196,
- "attempt_finished_epoch": 1797416902.7645056
+ "attempt_started_epoch": 1797432268.8960547,
+ "attempt_finished_epoch": 1797432275.6727173
 }
