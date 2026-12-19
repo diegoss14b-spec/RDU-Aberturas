@@ -1,8 +1,7 @@
 {
- "ts_utc": "2026-12-19T02:53:33Z",
- "ts_brt": "2026-12-18 23:53",
+ "ts_utc": "2026-12-19T05:34:44Z",
+ "ts_brt": "2026-12-19 02:34",
  "casas_ok": [
-  "estrelabet",
   "bet365"
  ],
  "casas_fail": [
@@ -13,6 +12,10 @@
   {
    "casa": "superbet",
    "error": "Falha ao consultar a agenda de jogos da Superbet (HTTP 503)"
+  },
+  {
+   "casa": "estrelabet",
+   "error": "status inconsistente (pointer/n_markets)"
   },
   {
    "casa": "7k",
@@ -27,9 +30,9 @@
    "error": "lista não obtida: proxy: ConnectionError; direct: HTTP 200 sem JSON válido"
   }
  ],
- "n_ok": 2,
- "n_fail": 5,
- "total_events": 190,
+ "n_ok": 1,
+ "n_fail": 6,
+ "total_events": 102,
  "per_casa": {
   "betano": {
    "ok": false,
@@ -44,7 +47,7 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-19T02:53:11Z"
+   "ts_utc": "2026-12-19T05:34:33Z"
   },
   "superbet": {
    "ok": false,
@@ -59,10 +62,10 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-19T02:52:05Z"
+   "ts_utc": "2026-12-19T05:33:46Z"
   },
   "estrelabet": {
-   "ok": true,
+   "ok": false,
    "n_events": 115,
    "n_markets": 8,
    "market_counts": {
@@ -78,10 +81,10 @@
    "pointer_valid": true,
    "pointer_file": "estrelabet_2026-12-18_2351.jsonl",
    "error": null,
-   "source_state": "ok",
+   "source_state": "stale",
    "error_class": null,
-   "attempted": true,
-   "skipped_reason": null,
+   "attempted": false,
+   "skipped_reason": "full_stride",
    "mode": "full",
    "ts_utc": "2026-12-19T02:52:48Z"
   },
@@ -93,10 +96,10 @@
    "pointer_valid": true,
    "pointer_file": null,
    "error": "0 eventos em 2 tentativas de captura",
-   "source_state": "failed",
+   "source_state": "stale",
    "error_class": "Other",
-   "attempted": true,
-   "skipped_reason": null,
+   "attempted": false,
+   "skipped_reason": "full_stride",
    "mode": "full",
    "ts_utc": "2026-12-19T02:52:59Z"
   },
@@ -113,29 +116,29 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-19T02:53:33Z"
+   "ts_utc": "2026-12-19T05:34:44Z"
   },
   "bet365": {
    "ok": true,
-   "n_events": 75,
+   "n_events": 102,
    "n_markets": 6,
    "market_counts": {
-    "Cartões": 62,
-    "Chutes no gol": 59,
+    "Cartões": 63,
+    "Chutes no gol": 58,
     "Desarmes": 6,
-    "Escanteios": 75,
-    "Finalizações": 59,
+    "Escanteios": 102,
+    "Finalizações": 58,
     "Impedimentos": 5
    },
    "pointer_valid": true,
-   "pointer_file": "bet365_2026-12-18_2351.jsonl",
+   "pointer_file": "bet365_2026-12-19_0233.jsonl",
    "error": null,
    "source_state": "ok",
    "error_class": null,
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-19T02:52:11Z"
+   "ts_utc": "2026-12-19T05:33:51Z"
   },
   "sportingbet": {
    "ok": false,
@@ -150,25 +153,23 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-19T02:52:13Z"
+   "ts_utc": "2026-12-19T05:33:44Z"
   }
  },
  "market_counts": {
-  "Cartões": 157,
-  "Chutes no gol": 150,
-  "Desarmes": 41,
-  "Escanteios": 183,
-  "Faltas": 35,
-  "Finalizações": 150,
-  "Impedimentos": 69,
-  "Laterais": 4
+  "Cartões": 63,
+  "Chutes no gol": 58,
+  "Desarmes": 6,
+  "Escanteios": 102,
+  "Finalizações": 58,
+  "Impedimentos": 5
  },
  "fixtures": {
   "casa": "sofa",
   "kind": "fixture",
   "ok": false,
-  "ts_utc": "2026-12-19T02:52:24Z",
-  "ts_brt": "2026-12-18 23:52",
+  "ts_utc": "2026-12-19T05:33:51Z",
+  "ts_brt": "2026-12-19 02:33",
   "n_events": 0,
   "n_fixtures": 0,
   "n_markets": 0,
@@ -178,8 +179,8 @@
   "pointer_file": "_snapshots/sofa_4d2e9450d341f0f0736b.json",
   "pointer_at": "2026-09-27T02:45:07-03:00",
   "pointer_n": 273,
-  "pointer_age_h": 1989.122,
-  "duration_sec": 16.3,
+  "pointer_age_h": 1991.812,
+  "duration_sec": 15.7,
   "error": "snapshot não saudável: n=0, mínimo=69; fallback preservado n=273; transporte req=1 proxy=1 direto=0 http=403:1 ultimo=HTTP 403 via proxy recusa=403:challenge@proxy circuito=1 causa=recusa_destino nao_consultados=71 esquema=0 falhas=BR-A inativos=-",
   "error_class": "recusa_destino",
   "transport": {
@@ -283,7 +284,7 @@
     "body_len": 48,
     "sha256_16": "8daa84ee218857a4",
     "reason": "challenge",
-    "ts_utc": "2026-12-19T02:52:10Z"
+    "ts_utc": "2026-12-19T05:33:37Z"
    },
    "last_exception": null,
    "schema_misses": []
@@ -296,11 +297,11 @@
    "headers_sha16": "4aff973acb161360"
   },
   "attempted": true,
-  "attempt_started_epoch": 1797648728.3477454,
-  "attempt_finished_epoch": 1797648744.7975252,
+  "attempt_started_epoch": 1797658415.9052508,
+  "attempt_finished_epoch": 1797658431.9068227,
   "source_state": "failed"
  },
- "deploy_allowed": true,
- "reason": "ok",
+ "deploy_allowed": false,
+ "reason": "captura insuficiente: 1 casas ok, 102 eventos",
  "mode": "full"
 }
