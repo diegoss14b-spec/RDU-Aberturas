@@ -1,7 +1,8 @@
 {
- "ts_utc": "2026-12-20T22:08:53Z",
- "ts_brt": "2026-12-20 19:08",
+ "ts_utc": "2026-12-21T00:09:50Z",
+ "ts_brt": "2026-12-20 21:09",
  "casas_ok": [
+  "estrelabet",
   "bet365"
  ],
  "casas_fail": [
@@ -12,10 +13,6 @@
   {
    "casa": "superbet",
    "error": "Falha ao consultar a agenda de jogos da Superbet (HTTP 503)"
-  },
-  {
-   "casa": "estrelabet",
-   "error": "lista respondeu com 0 eventos nas DUAS rotas (manutenção/rate-limit Altenar?)"
   },
   {
    "casa": "7k",
@@ -30,9 +27,9 @@
    "error": "lista não obtida: proxy: ConnectionError; direct: HTTP 200 sem JSON válido"
   }
  ],
- "n_ok": 1,
- "n_fail": 6,
- "total_events": 3,
+ "n_ok": 2,
+ "n_fail": 5,
+ "total_events": 93,
  "per_casa": {
   "betano": {
    "ok": false,
@@ -46,8 +43,8 @@
    "error_class": "Other",
    "attempted": true,
    "skipped_reason": null,
-   "mode": "close",
-   "ts_utc": "2026-12-20T22:08:21Z"
+   "mode": "full",
+   "ts_utc": "2026-12-21T00:09:20Z"
   },
   "superbet": {
    "ok": false,
@@ -61,23 +58,31 @@
    "error_class": "CaptureIncomplete",
    "attempted": true,
    "skipped_reason": null,
-   "mode": "close",
-   "ts_utc": "2026-12-20T22:07:32Z"
+   "mode": "full",
+   "ts_utc": "2026-12-21T00:08:20Z"
   },
   "estrelabet": {
-   "ok": false,
-   "n_events": 0,
-   "n_markets": 0,
-   "market_counts": {},
+   "ok": true,
+   "n_events": 20,
+   "n_markets": 7,
+   "market_counts": {
+    "Cartões": 14,
+    "Chutes no gol": 8,
+    "Desarmes": 3,
+    "Escanteios": 18,
+    "Faltas": 3,
+    "Finalizações": 8,
+    "Impedimentos": 8
+   },
    "pointer_valid": true,
-   "pointer_file": null,
-   "error": "lista respondeu com 0 eventos nas DUAS rotas (manutenção/rate-limit Altenar?)",
-   "source_state": "failed",
-   "error_class": "HTTP429",
+   "pointer_file": "estrelabet_2026-12-20_2108.jsonl",
+   "error": null,
+   "source_state": "ok",
+   "error_class": null,
    "attempted": true,
    "skipped_reason": null,
-   "mode": "close",
-   "ts_utc": "2026-12-20T22:08:03Z"
+   "mode": "full",
+   "ts_utc": "2026-12-21T00:08:57Z"
   },
   "7k": {
    "ok": false,
@@ -91,8 +96,8 @@
    "error_class": "Other",
    "attempted": true,
    "skipped_reason": null,
-   "mode": "close",
-   "ts_utc": "2026-12-20T22:08:17Z"
+   "mode": "full",
+   "ts_utc": "2026-12-21T00:09:13Z"
   },
   "pinnacle": {
    "ok": false,
@@ -106,25 +111,30 @@
    "error_class": "Other",
    "attempted": true,
    "skipped_reason": null,
-   "mode": "close",
-   "ts_utc": "2026-12-20T22:08:52Z"
+   "mode": "full",
+   "ts_utc": "2026-12-21T00:09:50Z"
   },
   "bet365": {
    "ok": true,
-   "n_events": 3,
-   "n_markets": 1,
+   "n_events": 73,
+   "n_markets": 6,
    "market_counts": {
-    "Escanteios": 3
+    "Cartões": 6,
+    "Chutes no gol": 4,
+    "Desarmes": 1,
+    "Escanteios": 72,
+    "Finalizações": 4,
+    "Impedimentos": 1
    },
    "pointer_valid": true,
-   "pointer_file": "bet365_2026-12-20_1907.jsonl",
+   "pointer_file": "bet365_2026-12-20_2108.jsonl",
    "error": null,
    "source_state": "ok",
    "error_class": null,
    "attempted": true,
    "skipped_reason": null,
-   "mode": "close",
-   "ts_utc": "2026-12-20T22:07:23Z"
+   "mode": "full",
+   "ts_utc": "2026-12-21T00:08:17Z"
   },
   "sportingbet": {
    "ok": false,
@@ -138,19 +148,25 @@
    "error_class": "Parse",
    "attempted": true,
    "skipped_reason": null,
-   "mode": "close",
-   "ts_utc": "2026-12-20T22:07:31Z"
+   "mode": "full",
+   "ts_utc": "2026-12-21T00:08:25Z"
   }
  },
  "market_counts": {
-  "Escanteios": 3
+  "Cartões": 20,
+  "Chutes no gol": 12,
+  "Desarmes": 4,
+  "Escanteios": 90,
+  "Faltas": 3,
+  "Finalizações": 12,
+  "Impedimentos": 9
  },
  "fixtures": {
   "casa": "sofa",
   "kind": "fixture",
   "ok": false,
-  "ts_utc": "2026-12-20T22:07:44Z",
-  "ts_brt": "2026-12-20 19:07",
+  "ts_utc": "2026-12-21T00:08:36Z",
+  "ts_brt": "2026-12-20 21:08",
   "n_events": 0,
   "n_fixtures": 0,
   "n_markets": 0,
@@ -160,8 +176,8 @@
   "pointer_file": "_snapshots/sofa_4d2e9450d341f0f0736b.json",
   "pointer_at": "2026-09-27T02:45:07-03:00",
   "pointer_n": 273,
-  "pointer_age_h": 2032.377,
-  "duration_sec": 15.7,
+  "pointer_age_h": 2034.391,
+  "duration_sec": 15.6,
   "error": "snapshot não saudável: n=0, mínimo=69; fallback preservado n=273; transporte req=1 proxy=1 direto=0 http=403:1 ultimo=HTTP 403 via proxy recusa=403:challenge@proxy circuito=1 causa=recusa_destino nao_consultados=71 esquema=0 falhas=BR-A inativos=-",
   "error_class": "recusa_destino",
   "transport": {
@@ -265,7 +281,7 @@
     "body_len": 48,
     "sha256_16": "8daa84ee218857a4",
     "reason": "challenge",
-    "ts_utc": "2026-12-20T22:07:29Z"
+    "ts_utc": "2026-12-21T00:08:21Z"
    },
    "last_exception": null,
    "schema_misses": []
@@ -278,11 +294,11 @@
    "headers_sha16": "4aff973acb161360"
   },
   "attempted": true,
-  "attempt_started_epoch": 1797804448.5480742,
-  "attempt_finished_epoch": 1797804464.3431265,
+  "attempt_started_epoch": 1797811700.361057,
+  "attempt_finished_epoch": 1797811716.158994,
   "source_state": "failed"
  },
- "deploy_allowed": false,
- "reason": "captura insuficiente: 1 casas ok, 3 eventos",
- "mode": "close"
+ "deploy_allowed": true,
+ "reason": "ok",
+ "mode": "full"
 }
