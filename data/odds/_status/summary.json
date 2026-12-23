@@ -1,6 +1,6 @@
 {
- "ts_utc": "2026-12-23T16:53:51Z",
- "ts_brt": "2026-12-23 13:53",
+ "ts_utc": "2026-12-23T17:20:39Z",
+ "ts_brt": "2026-12-23 14:20",
  "casas_ok": [
   "estrelabet",
   "bet365"
@@ -44,7 +44,7 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-23T16:53:26Z"
+   "ts_utc": "2026-12-23T17:20:28Z"
   },
   "superbet": {
    "ok": false,
@@ -59,7 +59,7 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-23T16:52:36Z"
+   "ts_utc": "2026-12-23T17:19:41Z"
   },
   "estrelabet": {
    "ok": true,
@@ -79,8 +79,8 @@
    "error": null,
    "source_state": "ok",
    "error_class": null,
-   "attempted": true,
-   "skipped_reason": null,
+   "attempted": false,
+   "skipped_reason": "full_stride",
    "mode": "full",
    "ts_utc": "2026-12-23T16:53:01Z"
   },
@@ -94,8 +94,8 @@
    "error": "0 eventos em 2 tentativas de captura",
    "source_state": "failed",
    "error_class": "Other",
-   "attempted": true,
-   "skipped_reason": null,
+   "attempted": false,
+   "skipped_reason": "full_stride",
    "mode": "full",
    "ts_utc": "2026-12-23T16:53:16Z"
   },
@@ -112,7 +112,7 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-23T16:53:51Z"
+   "ts_utc": "2026-12-23T17:20:39Z"
   },
   "bet365": {
    "ok": true,
@@ -127,14 +127,14 @@
     "Impedimentos": 6
    },
    "pointer_valid": true,
-   "pointer_file": "bet365_2026-12-23_1352.jsonl",
+   "pointer_file": "_snapshots/bet365_full_8785c2c4b18cce3d5941.jsonl",
    "error": null,
    "source_state": "ok",
    "error_class": null,
-   "attempted": true,
-   "skipped_reason": null,
+   "attempted": false,
+   "skipped_reason": "full_interval",
    "mode": "full",
-   "ts_utc": "2026-12-23T16:52:57Z"
+   "ts_utc": "2026-12-23T16:52:26Z"
   },
   "sportingbet": {
    "ok": false,
@@ -149,7 +149,7 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-23T16:52:42Z"
+   "ts_utc": "2026-12-23T17:19:37Z"
   }
  },
  "market_counts": {
@@ -165,8 +165,8 @@
   "casa": "sofa",
   "kind": "fixture",
   "ok": false,
-  "ts_utc": "2026-12-23T16:52:53Z",
-  "ts_brt": "2026-12-23 13:52",
+  "ts_utc": "2026-12-23T17:19:47Z",
+  "ts_brt": "2026-12-23 14:19",
   "n_events": 0,
   "n_fixtures": 0,
   "n_markets": 0,
@@ -176,7 +176,7 @@
   "pointer_file": "_snapshots/sofa_4d2e9450d341f0f0736b.json",
   "pointer_at": "2026-09-27T02:45:07-03:00",
   "pointer_n": 273,
-  "pointer_age_h": 2099.13,
+  "pointer_age_h": 2099.578,
   "duration_sec": 15.6,
   "error": "snapshot não saudável: n=0, mínimo=69; fallback preservado n=273; transporte req=1 proxy=1 direto=0 http=403:1 ultimo=HTTP 403 via proxy recusa=403:challenge@proxy circuito=1 causa=recusa_destino nao_consultados=71 esquema=0 falhas=BR-A inativos=-",
   "error_class": "recusa_destino",
@@ -281,7 +281,7 @@
     "body_len": 48,
     "sha256_16": "8daa84ee218857a4",
     "reason": "challenge",
-    "ts_utc": "2026-12-23T16:52:39Z"
+    "ts_utc": "2026-12-23T17:19:32Z"
    },
    "last_exception": null,
    "schema_misses": []
@@ -294,8 +294,8 @@
    "headers_sha16": "4aff973acb161360"
   },
   "attempted": true,
-  "attempt_started_epoch": 1798044758.1835837,
-  "attempt_finished_epoch": 1798044773.9769642,
+  "attempt_started_epoch": 1798046371.4145012,
+  "attempt_finished_epoch": 1798046387.2234516,
   "source_state": "failed"
  },
  "deploy_allowed": true,
