@@ -3,8 +3,8 @@
  "ok": true,
  "ts_utc": "2026-12-25T08:02:36Z",
  "ts_brt": "2026-12-25 05:02",
- "attempted": true,
- "skipped_reason": null,
+ "attempted": false,
+ "skipped_reason": "full_stride",
  "last_decision_at": "2026-12-25T08:02:36.596238+00:00",
  "n_events": 49,
  "n_markets": 7,
@@ -29,7 +29,8 @@
  "pointer_at": "2026-12-25T05:01:55-03:00",
  "pointer_age_h": 0.012,
  "promotion_blocked": [],
- "source_state": "ok",
+ "source_state": "stale",
  "attempt_started_epoch": 1798185715.5983114,
- "attempt_finished_epoch": 1798185756.6858587
+ "attempt_finished_epoch": 1798185756.6858587,
+ "last_decision_epoch": 1798205992.1423213
 }
