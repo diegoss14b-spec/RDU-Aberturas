@@ -3,8 +3,8 @@
  "ok": false,
  "ts_utc": "2026-12-30T00:34:02Z",
  "ts_brt": "2026-12-29 21:34",
- "attempted": true,
- "skipped_reason": null,
+ "attempted": false,
+ "skipped_reason": "full_stride",
  "last_decision_at": "2026-12-30T00:34:02.183457+00:00",
  "n_events": 58,
  "n_markets": 7,
@@ -32,7 +32,8 @@
   "mercado Cartões caiu >65%: 55 → 16 eventos",
   "mercado Impedimentos caiu >65%: 21 → 7 eventos"
  ],
- "source_state": "failed",
+ "source_state": "stale",
  "attempt_started_epoch": 1798590799.181395,
- "attempt_finished_epoch": 1798590842.2606685
+ "attempt_finished_epoch": 1798590842.2606685,
+ "last_decision_epoch": 1798600424.6615727
 }
