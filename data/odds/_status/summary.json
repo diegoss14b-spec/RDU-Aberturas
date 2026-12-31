@@ -1,6 +1,6 @@
 {
- "ts_utc": "2026-12-31T02:04:19Z",
- "ts_brt": "2026-12-30 23:04",
+ "ts_utc": "2026-12-31T02:40:03Z",
+ "ts_brt": "2026-12-30 23:40",
  "casas_ok": [
   "estrelabet",
   "bet365"
@@ -29,7 +29,7 @@
  ],
  "n_ok": 2,
  "n_fail": 5,
- "total_events": 209,
+ "total_events": 217,
  "per_casa": {
   "betano": {
    "ok": false,
@@ -44,7 +44,7 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-31T02:03:54Z"
+   "ts_utc": "2026-12-31T02:39:35Z"
   },
   "superbet": {
    "ok": false,
@@ -59,30 +59,30 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-31T02:03:03Z"
+   "ts_utc": "2026-12-31T02:38:21Z"
   },
   "estrelabet": {
    "ok": true,
-   "n_events": 48,
+   "n_events": 56,
    "n_markets": 7,
    "market_counts": {
     "Cartões": 42,
     "Chutes no gol": 24,
     "Desarmes": 5,
-    "Escanteios": 48,
+    "Escanteios": 56,
     "Faltas": 5,
     "Finalizações": 24,
     "Impedimentos": 5
    },
    "pointer_valid": true,
-   "pointer_file": "estrelabet_2026-12-30_2302.jsonl",
+   "pointer_file": "estrelabet_2026-12-30_2338.jsonl",
    "error": null,
    "source_state": "ok",
    "error_class": null,
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-31T02:03:31Z"
+   "ts_utc": "2026-12-31T02:38:55Z"
   },
   "7k": {
    "ok": false,
@@ -97,7 +97,7 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-31T02:03:43Z"
+   "ts_utc": "2026-12-31T02:39:27Z"
   },
   "pinnacle": {
    "ok": false,
@@ -112,7 +112,7 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-31T02:04:19Z"
+   "ts_utc": "2026-12-31T02:40:03Z"
   },
   "bet365": {
    "ok": true,
@@ -127,14 +127,14 @@
     "Impedimentos": 5
    },
    "pointer_valid": true,
-   "pointer_file": "bet365_2026-12-30_2302.jsonl",
+   "pointer_file": "_snapshots/bet365_full_7e10c9d13188f1818afa.jsonl",
    "error": null,
    "source_state": "ok",
    "error_class": null,
-   "attempted": true,
-   "skipped_reason": null,
+   "attempted": false,
+   "skipped_reason": "full_interval",
    "mode": "full",
-   "ts_utc": "2026-12-31T02:03:14Z"
+   "ts_utc": "2026-12-31T02:02:52Z"
   },
   "sportingbet": {
    "ok": false,
@@ -149,14 +149,14 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2026-12-31T02:03:10Z"
+   "ts_utc": "2026-12-31T02:38:18Z"
   }
  },
  "market_counts": {
   "Cartões": 79,
   "Chutes no gol": 76,
   "Desarmes": 10,
-  "Escanteios": 209,
+  "Escanteios": 217,
   "Faltas": 5,
   "Finalizações": 76,
   "Impedimentos": 10
@@ -165,8 +165,8 @@
   "casa": "sofa",
   "kind": "fixture",
   "ok": false,
-  "ts_utc": "2026-12-31T02:03:20Z",
-  "ts_brt": "2026-12-30 23:03",
+  "ts_utc": "2026-12-31T02:38:34Z",
+  "ts_brt": "2026-12-30 23:38",
   "n_events": 0,
   "n_fixtures": 0,
   "n_markets": 0,
@@ -176,8 +176,8 @@
   "pointer_file": "_snapshots/sofa_4d2e9450d341f0f0736b.json",
   "pointer_at": "2026-09-27T02:45:07-03:00",
   "pointer_n": 273,
-  "pointer_age_h": 2276.304,
-  "duration_sec": 15.1,
+  "pointer_age_h": 2276.891,
+  "duration_sec": 15.5,
   "error": "snapshot não saudável: n=0, mínimo=69; fallback preservado n=273; transporte req=1 proxy=1 direto=0 http=403:1 ultimo=HTTP 403 via proxy recusa=403:challenge@proxy circuito=1 causa=recusa_destino nao_consultados=71 esquema=0 falhas=BR-A inativos=-",
   "error_class": "recusa_destino",
   "transport": {
@@ -281,7 +281,7 @@
     "body_len": 48,
     "sha256_16": "8daa84ee218857a4",
     "reason": "challenge",
-    "ts_utc": "2026-12-31T02:03:05Z"
+    "ts_utc": "2026-12-31T02:38:20Z"
    },
    "last_exception": null,
    "schema_misses": []
@@ -294,8 +294,8 @@
    "headers_sha16": "4aff973acb161360"
   },
   "attempted": true,
-  "attempt_started_epoch": 1798682585.2178528,
-  "attempt_finished_epoch": 1798682600.4049644,
+  "attempt_started_epoch": 1798684698.8395956,
+  "attempt_finished_epoch": 1798684714.5331979,
   "source_state": "failed"
  },
  "deploy_allowed": true,
