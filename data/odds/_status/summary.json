@@ -1,6 +1,6 @@
 {
- "ts_utc": "2027-01-02T06:55:35Z",
- "ts_brt": "2027-01-02 03:55",
+ "ts_utc": "2027-01-02T10:44:09Z",
+ "ts_brt": "2027-01-02 07:44",
  "casas_ok": [
   "estrelabet",
   "bet365"
@@ -29,7 +29,7 @@
  ],
  "n_ok": 2,
  "n_fail": 5,
- "total_events": 181,
+ "total_events": 182,
  "per_casa": {
   "betano": {
    "ok": false,
@@ -44,7 +44,7 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2027-01-02T06:55:12Z"
+   "ts_utc": "2027-01-02T10:43:45Z"
   },
   "superbet": {
    "ok": false,
@@ -59,30 +59,31 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2027-01-02T06:54:21Z"
+   "ts_utc": "2027-01-02T10:42:53Z"
   },
   "estrelabet": {
    "ok": true,
-   "n_events": 24,
-   "n_markets": 7,
+   "n_events": 41,
+   "n_markets": 8,
    "market_counts": {
     "Cartões": 14,
     "Chutes no gol": 9,
     "Desarmes": 9,
-    "Escanteios": 24,
+    "Escanteios": 41,
     "Faltas": 9,
     "Finalizações": 9,
-    "Impedimentos": 9
+    "Impedimentos": 9,
+    "Tiros de meta": 7
    },
    "pointer_valid": true,
-   "pointer_file": "estrelabet_2027-01-02_0354.jsonl",
+   "pointer_file": "estrelabet_2027-01-02_0742.jsonl",
    "error": null,
    "source_state": "ok",
    "error_class": null,
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2027-01-02T06:54:49Z"
+   "ts_utc": "2027-01-02T10:43:23Z"
   },
   "7k": {
    "ok": false,
@@ -97,7 +98,7 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2027-01-02T06:55:01Z"
+   "ts_utc": "2027-01-02T10:43:36Z"
   },
   "pinnacle": {
    "ok": false,
@@ -112,29 +113,29 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2027-01-02T06:55:34Z"
+   "ts_utc": "2027-01-02T10:44:09Z"
   },
   "bet365": {
    "ok": true,
-   "n_events": 157,
+   "n_events": 141,
    "n_markets": 6,
    "market_counts": {
-    "Cartões": 47,
-    "Chutes no gol": 46,
+    "Cartões": 46,
+    "Chutes no gol": 45,
     "Desarmes": 4,
-    "Escanteios": 157,
-    "Finalizações": 46,
+    "Escanteios": 141,
+    "Finalizações": 45,
     "Impedimentos": 4
    },
    "pointer_valid": true,
-   "pointer_file": "bet365_2027-01-02_0354.jsonl",
+   "pointer_file": "bet365_2027-01-02_0742.jsonl",
    "error": null,
    "source_state": "ok",
    "error_class": null,
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2027-01-02T06:54:49Z"
+   "ts_utc": "2027-01-02T10:42:55Z"
   },
   "sportingbet": {
    "ok": false,
@@ -149,24 +150,25 @@
    "attempted": true,
    "skipped_reason": null,
    "mode": "full",
-   "ts_utc": "2027-01-02T06:54:28Z"
+   "ts_utc": "2027-01-02T10:43:00Z"
   }
  },
  "market_counts": {
-  "Cartões": 61,
-  "Chutes no gol": 55,
+  "Cartões": 60,
+  "Chutes no gol": 54,
   "Desarmes": 13,
-  "Escanteios": 181,
+  "Escanteios": 182,
   "Faltas": 9,
-  "Finalizações": 55,
-  "Impedimentos": 13
+  "Finalizações": 54,
+  "Impedimentos": 13,
+  "Tiros de meta": 7
  },
  "fixtures": {
   "casa": "sofa",
   "kind": "fixture",
   "ok": false,
-  "ts_utc": "2027-01-02T06:54:37Z",
-  "ts_brt": "2027-01-02 03:54",
+  "ts_utc": "2027-01-02T10:43:10Z",
+  "ts_brt": "2027-01-02 07:43",
   "n_events": 0,
   "n_fixtures": 0,
   "n_markets": 0,
@@ -176,8 +178,8 @@
   "pointer_file": "_snapshots/sofa_4d2e9450d341f0f0736b.json",
   "pointer_at": "2026-09-27T02:45:07-03:00",
   "pointer_n": 273,
-  "pointer_age_h": 2329.158,
-  "duration_sec": 15.3,
+  "pointer_age_h": 2332.968,
+  "duration_sec": 15.2,
   "error": "snapshot não saudável: n=0, mínimo=69; fallback preservado n=273; transporte req=1 proxy=1 direto=0 http=403:1 ultimo=HTTP 403 via proxy recusa=403:challenge@proxy circuito=1 causa=recusa_destino nao_consultados=71 esquema=0 falhas=BR-A inativos=-",
   "error_class": "recusa_destino",
   "transport": {
@@ -281,7 +283,7 @@
     "body_len": 48,
     "sha256_16": "8daa84ee218857a4",
     "reason": "challenge",
-    "ts_utc": "2027-01-02T06:54:22Z"
+    "ts_utc": "2027-01-02T10:42:56Z"
    },
    "last_exception": null,
    "schema_misses": []
@@ -294,8 +296,8 @@
    "headers_sha16": "4aff973acb161360"
   },
   "attempted": true,
-  "attempt_started_epoch": 1798872861.7254653,
-  "attempt_finished_epoch": 1798872877.2171123,
+  "attempt_started_epoch": 1798886575.6032133,
+  "attempt_finished_epoch": 1798886590.9912174,
   "source_state": "failed"
  },
  "deploy_allowed": true,
